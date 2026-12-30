@@ -33,7 +33,7 @@ const nextConfig: NextConfig = {
 
   // Canonical URL shape: no trailing slash, always www
   trailingSlash: false,
-  skipMiddlewareUrlNormalize: false,
+  skipProxyUrlNormalize: false,
 
   // Restrict image optimisation to local assets only.
   // No remotePatterns keeps the self-hosted Image Optimizer from being

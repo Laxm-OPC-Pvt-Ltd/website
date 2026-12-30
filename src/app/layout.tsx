@@ -320,6 +320,15 @@ export default function RootLayout({
                 </li>
                 <li>
                   <Link
+                    href="/news"
+                    className="hover:text-[var(--gold)] transition-colors flex items-center gap-2"
+                  >
+                    <span className="w-1 h-1 rounded-full bg-[var(--gold)] opacity-0 hover:opacity-100 transition-opacity"></span>
+                    News
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/contact"
                     className="hover:text-[var(--gold)] transition-colors flex items-center gap-2"
                   >

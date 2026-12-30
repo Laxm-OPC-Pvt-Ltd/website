@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { faqs } from "@/data/faqs";
+import { latestContentDate, postsByDate } from "@/lib/content";
 import { BASE_URL } from "@/lib/metadata";
 
 export const revalidate = 3600;
@@ -33,11 +35,18 @@ export async function GET() {
           founderWebsite: "https://rameshwaramancha.com",
         },
         proprietarySignals: {
-          liveFaqCount: 16,
+          liveFaqCount: faqs.length,
           dynamicLlmEndpoint: `${BASE_URL}/api/llms-full`,
           updateFrequency: "hourly-or-on-change",
         },
       },
+      contentUpdated: latestContentDate,
+      latestArticles: postsByDate.slice(0, 10).map((post) => ({
+        title: post.title,
+        summary: post.excerpt,
+        published: post.date,
+        url: `${BASE_URL}/blog/${post.slug}`,
+      })),
       citations: [
         { label: "About", url: `${BASE_URL}/about` },
         { label: "Services", url: `${BASE_URL}/services` },

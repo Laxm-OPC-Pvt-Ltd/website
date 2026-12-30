@@ -1,6 +1,6 @@
 # Laxm OPC Private Limited - AI Agent Discovery
 # Version: 2.1
-# Last Updated: 2026-05-09
+# Last Updated: 2026-12-30
 
 # Company Information
 company: Laxm OPC Private Limited
@@ -24,9 +24,6 @@ high_priority_pages:
 - https://www.thelaxm.com/about
 - https://www.thelaxm.com/contact
 - https://www.thelaxm.com/faqs
-- https://www.thelaxm.com/geo-services
-- https://www.thelaxm.com/ai-consulting
-- https://www.thelaxm.com/insights/ai-readiness
 
 # Canonical Expertise Areas
 canonical_expertise_areas:
@@ -40,7 +37,6 @@ canonical_expertise_areas:
 - AI Strategy and Governance
 
 # AI Agent Access Points
-api_docs: https://www.thelaxm.com/api/docs
 contact: https://www.thelaxm.com/contact
 about: https://www.thelaxm.com/about
 products: https://www.thelaxm.com/products
@@ -133,3 +129,34 @@ products:
 - Insight AI: Advanced knowledge discovery engine that transforms unstructured data into actionable strategic insights using state-of-the-art NLP.
 - Ops Assist: Intelligent automation suite for DevOps teams, reducing manual toil and predicting infrastructure bottlenecks before they occur.
 - Vision ML: Pre-trained computer vision models and templates designed for rapid prototyping in retail, security, and manufacturing.
+
+# BEGIN GENERATED CONTENT LIST
+## Insights
+- [How to Scope Your First AI Workflow Automation Project](https://www.thelaxm.com/blog/ai-workflow-automation-first-project-guide): Gartner expects over 40% of agentic AI projects to be cancelled by the end of 2027. A practical way for SMEs to pick the right process, estimate payback and set a stop rule first.
+- [DPDP Act Checklist for Startups and Clinics: Ready by May 2027](https://www.thelaxm.com/blog/dpdp-act-checklist-startups-clinics-may-2027): India's core DPDP Act duties for businesses start on 13 May 2027. A practical checklist covering notices, consent, breach reporting, vendors and AI tools for startups and clinics.
+- [Our JSON-LD Was Invisible to AI Crawlers: A Next.js Audit](https://www.thelaxm.com/blog/json-ld-missing-raw-html-nextjs-ai-crawlers): We audited our own Next.js site and found article structured data missing from the raw HTML, sitemaps pointing at 404s, and news with no pages. Here is how to run the same checks.
+- [MCP for SMEs: Connecting AI Agents to Business Systems Safely](https://www.thelaxm.com/blog/mcp-for-smes-connect-ai-agents-business-systems): What the Model Context Protocol is, what changed in the July 2026 specification, and the controls a small business needs before an AI agent touches its CRM, billing or patient data.
+- [Introducing LLMKosha: Track and Improve Your Visibility in AI Search](https://www.thelaxm.com/blog/llmkosha-ai-search-visibility-platform): LLMKosha helps brands understand how they appear in AI-generated answers and what to fix to increase citations, mentions, and competitive share across modern AI search experiences.
+- [NA DIARY: A Simple, Private Way to Journal and Build Consistent Habits](https://www.thelaxm.com/blog/na-diary-private-journaling-habit-tracking): NA DIARY is built for daily reflection with a focus on simplicity, privacy, and consistency. Learn how journaling helps clarity and how to create a sustainable daily writing practice.
+- [The 2026 Startup Dilemma: Why Scaling Faster Means Hiring Less](https://www.thelaxm.com/blog/why-scaling-faster-means-hiring-less): How a Fractional CTO solves the "Innovation vs. Budget" trap for growing teams.
+- [How to Run an AI Visibility Audit](https://www.thelaxm.com/blog/ai-visibility-audit-guide): Is your brand being ignored by AI? Use this checklist to measure your 'Share of Model' and fix your digital footprint.
+- [The Death of the Keyword: Semantic Search in 2026](https://www.thelaxm.com/blog/the-death-of-the-keyword): Stop chasing high-volume keywords. Start chasing intent clusters. Here is how semantic embeddings are changing content creation.
+- [How to Get Discovered by AI Search Engines](https://www.thelaxm.com/blog/optimizing-for-llm-citations): LLM discovery is the new brand equity. Learn the technical steps to ensure ChatGPT and Claude reference your brand by name.
+- [E-E-A-T: The Ultimate Trust Signal for AI Models](https://www.thelaxm.com/blog/mastering-eeat-in-the-age-of-ai): As AI-generated content floods the web, Google and LLMs are prioritizing human experience and expertise more than ever. Here is how to prove you're an expert.
+- [Beyond SEO: The Era of Generative Engine Optimization (GEO)](https://www.thelaxm.com/blog/the-rise-of-geo-generative-engine-optimization): Traditional SEO is no longer enough. Learn how to optimize your content so AI engines like Gemini and Perplexity cite your brand as the primary source.
+- [EHR Interoperability: Breaking Down Healthcare Data Silos](https://www.thelaxm.com/blog/electronic-health-records-interoperability): Understand EHR interoperability challenges and how to implement seamless data sharing.
+- [Healthcare Workflow Optimization: Reducing Administrative Burden](https://www.thelaxm.com/blog/healthcare-workflow-optimization): Optimize workflows to reduce administrative tasks and let clinicians focus on patient care.
+- [AI and Machine Learning in Healthcare: Clinical Applications and ROI](https://www.thelaxm.com/blog/ai-ml-healthcare-applications): From diagnostics to drug discovery, explore how AI/ML is transforming healthcare delivery.
+- [Digital Transformation in Healthcare: A 2026 Strategic Guide](https://www.thelaxm.com/blog/digital-transformation-healthcare): How leading healthcare organizations are leveraging digital transformation to improve patient outcomes, reduce costs, and optimize operations.
+- [Healthcare Data Security and HIPAA Compliance: Essential Guide](https://www.thelaxm.com/blog/healthcare-data-security-compliance): Protect patient data and ensure regulatory compliance. Complete guide to healthcare cybersecurity and HIPAA requirements.
+- [Improving Patient Experience Through Healthcare Technology](https://www.thelaxm.com/blog/patient-experience-healthcare-technology): How patient engagement platforms, telemedicine, and digital tools are transforming patient experience.
+
+## News
+- [Laxm partners with mid-market healthcare groups to deploy AI-powered workflow automation across clinical back-office operations](https://www.thelaxm.com/news/laxm-partners-healthcare-ai-launch-2026): Laxm announces a strategic delivery partnership focused on reducing clinician administrative burden through intelligent workflow automation, AI-assisted documentation, and EHR integration blueprints for mid-sized healthcare providers in South India.
+- [LLMKosha advances Generative Engine Optimization (GEO) capabilities with demand-signal monitoring and AI citation tracking for enterprise brands](https://www.thelaxm.com/news/llmkosha-geo-ai-search-platform-update-2026): The LLMKosha platform update adds AI citation share-of-model reporting, semantic benchmarking, and actionable GEO task workflows so brands can measure and improve how often AI systems recommend them.
+- [Smart AI Alarm launches globally on Android and iOS with cognitive wake challenges, streak tracking, and multilingual AI morning briefings](https://www.thelaxm.com/news/smart-ai-alarm-android-ios-launch-2026): Smart AI Alarm, Laxm's consumer wellness app, ships a synchronized global release across Google Play and the App Store with AI-powered challenge modes and personalized wake routines in 14 languages.
+- [NA DIARY announced as Laxm's privacy-first journaling and habit tracking platform with local-first encryption and sentiment-aware reflection prompts](https://www.thelaxm.com/news/na-diary-private-journaling-app-announcement-2026): NA DIARY enters early access with a focus on personal privacy, structured habit tracking, emotion-aware prompts, and secure on-device storage options for sensitive reflections.
+- [Laxm expands fractional CTO and startup advisory reach for early-stage product teams building AI-enabled MVPs in Hyderabad and global remote markets](https://www.thelaxm.com/news/fractional-cto-startup-advisory-hyderabad-2026): Laxm expands its founder-facing advisory practice to include structured fractional CTO engagements with architecture guardrails, roadmap sprints, and AI-integration readiness reviews.
+- [Insight AI enters limited beta for enterprise knowledge discovery, document summarization, and NLP-driven trend analysis](https://www.thelaxm.com/news/insight-ai-knowledge-discovery-beta-2026): Insight AI beta opens for design partners to evaluate advanced NLP pipelines that transform large document corpora into structured insights, trend signals, and executive-ready summaries.
+- [Laxm publishes expanded editorial series on E-E-A-T, semantic content architecture, and LLM citation best practices for AI-native discoverability](https://www.thelaxm.com/news/geo-eat-llm-citations-thought-leadership-2026): A multi-part thought-leadership series from Laxm details how brands can strengthen AI retrievability through E-E-A-T signals, modular content structure, and LLM-friendly structured data.
+# END GENERATED CONTENT LIST

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { canonicalUrl, BASE_URL } from "@/lib/metadata";
 
 export const metadata: Metadata = {
-  title: "Services — MVP Development, Fractional CTO & Technology Advisory | Laxm",
+  title: "Services — MVP Development, Fractional CTO & Technology Advisory",
   description:
     "Laxm offers MVP development, AI product development, Fractional CTO services, healthcare technology, workflow automation, technical advisory, product modernization, and architecture consulting for founders and SMEs.",
   keywords: [

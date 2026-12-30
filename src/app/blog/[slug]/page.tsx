@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Script from "next/script";
+import JsonLd from "@/components/JsonLd";
 import { posts } from "@/data/posts";
+import { postModified, relatedPosts } from "@/lib/content";
 import { BASE_URL, canonicalUrl } from "@/lib/metadata";
 import { blogPostingSchema, breadcrumbSchema } from "@/lib/schema";
 
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = posts.find((p) => p.slug === slug);
   if (!post) return {};
   return {
-    title: `${post.title} - Laxm Blog`,
+    title: post.title,
     description: post.excerpt,
     keywords: [post.category, ...(post.tags || [])],
     authors: [{ name: post.author, url: BASE_URL }],
@@ -31,6 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `${BASE_URL}/blog/${post.slug}`,
       siteName: "Laxm",
       publishedTime: post.date,
+      modifiedTime: postModified(post),
+      images: [post.image ?? "/laxm_logo.png"],
       authors: [post.author],
       tags: post.tags,
     },
@@ -47,9 +50,7 @@ export default async function PostPage({ params }: Props) {
   const post = posts.find((p) => p.slug === slug);
   if (!post) return notFound();
 
-  const relatedPosts = posts
-    .filter((p) => p.category === post.category && p.slug !== post.slug)
-    .slice(0, 3);
+  const related = relatedPosts(post);
 
   const articleJsonLd = blogPostingSchema(post);
 
@@ -61,16 +62,8 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <>
-      <Script
-        id="article-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
-      />
-      <Script
-        id="breadcrumb-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={articleJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
       <main className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950">
         {/* Hero Header */}
         <section className="relative overflow-hidden pt-24 pb-12 px-6 border-b border-slate-700">
@@ -121,6 +114,16 @@ export default async function PostPage({ params }: Props) {
                   <time dateTime={post.date} className="text-gray-500">
                     {post.date}
                   </time>
+                  {postModified(post) !== post.date && (
+                    <span className="text-gray-500">
+                      {" "}
+                      (updated{" "}
+                      <time dateTime={postModified(post)}>
+                        {postModified(post)}
+                      </time>
+                      )
+                    </span>
+                  )}
                 </div>
               </div>
               <span>•</span>
@@ -208,14 +211,14 @@ export default async function PostPage({ params }: Props) {
         </section>
 
         {/* Related Posts */}
-        {relatedPosts.length > 0 && (
+        {related.length > 0 && (
           <section className="py-16 px-6">
             <div className="max-w-6xl mx-auto">
               <h2 className="text-3xl font-bold text-white mb-12">
                 Related Articles
               </h2>
               <div className="grid md:grid-cols-3 gap-6">
-                {relatedPosts.map((relatedPost) => (
+                {related.map((relatedPost) => (
                   <Link
                     href={`/blog/${relatedPost.slug}`}
                     key={relatedPost.slug}

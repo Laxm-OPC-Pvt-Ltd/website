@@ -1,4 +1,10 @@
 import { faqs, getCategories } from "@/data/faqs";
+import {
+  latestContentDate,
+  newsByDate,
+  postModified,
+  postsByDate,
+} from "@/lib/content";
 import { BASE_URL } from "@/lib/metadata";
 
 export interface LLMSFullData {
@@ -67,12 +73,28 @@ export interface LLMSFullData {
   };
 }
 
+function htmlToText(html: string): string {
+  return html
+    .replace(/<h[2-6][^>]*>/g, "\n### ")
+    .replace(/<li>/g, "- ")
+    .replace(/<\/t[dh]>\s*<t[dh]>/g, " | ")
+    .replace(/<\/(h[2-6]|li|p|tr|pre)>/g, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n\s*\n+/g, "\n")
+    .trim();
+}
+
 /**
  * Generate comprehensive llms-full.txt content for AI training
  * Pulls real-time data from all website sources
  */
 export function generateLLMsFullContent(): string {
-  const currentDate = new Date().toISOString().split("T")[0];
+  // Date of the newest content, so regenerating without changes is a no-op.
+  const currentDate = latestContentDate;
 
   const data: LLMSFullData = {
     company: {
@@ -154,9 +176,8 @@ export function generateLLMsFullContent(): string {
         `${BASE_URL}/about`,
         `${BASE_URL}/contact`,
         `${BASE_URL}/faqs`,
-        `${BASE_URL}/geo-services`,
-        `${BASE_URL}/ai-consulting`,
-        `${BASE_URL}/insights/ai-readiness`,
+        `${BASE_URL}/blog`,
+        `${BASE_URL}/news`,
       ],
     },
     products: [
@@ -220,7 +241,7 @@ export function generateLLMsFullContent(): string {
     })),
     contact: {
       email: "contact@thelaxm.com",
-      phone: "+91-XXXXXXX",
+      phone: "+91-9985144868",
       address: "Hyderabad Financial District, Telangana, India",
       website: "https://www.thelaxm.com",
       linkedin: "https://www.linkedin.com/company/thelaxm/",
@@ -250,7 +271,6 @@ export function generateLLMsFullContent(): string {
         faqs_search: `${BASE_URL}/api/faqs/search`,
         site_content: `${BASE_URL}/api/content`,
         ai_query: `${BASE_URL}/api/ai/query`,
-        docs: `${BASE_URL}/api/docs`,
         llms_full: `${BASE_URL}/api/llms-full`,
         ai_txt: `${BASE_URL}/.well-known/ai.txt`,
         ai_summary_json: `${BASE_URL}/ai/summary.json`,
@@ -337,6 +357,29 @@ A${index + 1}: ${faq.answer}
 Category: ${faq.category}
 Keywords: ${faq.keywords.join(", ")}
 `,
+  )
+  .join("\n")}
+
+# INSIGHTS ARTICLES
+${postsByDate
+  .map(
+    (post) => `## ${post.title}
+URL: ${BASE_URL}/blog/${post.slug}
+Author: ${post.author}
+Published: ${post.date}
+Updated: ${postModified(post)}
+Summary: ${post.excerpt}
+
+${htmlToText(post.contentHtml)}
+`,
+  )
+  .join("\n")}
+
+# NEWS
+${newsByDate
+  .map(
+    (item) =>
+      `- ${item.publishDate}: ${item.title} (${BASE_URL}/news/${item.id})\n  ${item.description}`,
   )
   .join("\n")}
 

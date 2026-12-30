@@ -13,9 +13,13 @@ export default function robots(): MetadataRoute.Robots {
           "GPTBot",             // OpenAI GPT
           "OAI-SearchBot",      // OpenAI Search
           "Google-Extended",    // Google Gemini
-          "ClaudeBot",          // Anthropic Claude
+          "ChatGPT-User",       // ChatGPT user-requested fetches
+          "ClaudeBot",          // Anthropic training
+          "Claude-SearchBot",   // Claude search index
+          "Claude-User",        // Claude user-requested fetches
           "anthropic-ai",       // Anthropic general crawler
           "PerplexityBot",      // Perplexity AI
+          "Perplexity-User",    // Perplexity user-requested fetches
           "CCBot",              // Common Crawl
           "YouBot",             // You.com AI
           "meta-externalagent", // Meta AI
@@ -28,6 +32,7 @@ export default function robots(): MetadataRoute.Robots {
           "/llms-full.txt",
           "/sitemap.xml",
           "/sitemap-llm.xml",
+          "/feed.xml",
           "/ai/",
           "/api/faqs",
           "/api/faqs/search",

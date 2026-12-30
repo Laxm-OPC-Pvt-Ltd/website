@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Script from "next/script";
+import JsonLd from "@/components/JsonLd";
 import { posts } from "@/data/posts";
 import { newsArticles } from "@/data/news";
 import type { Metadata } from "next";
@@ -11,6 +11,9 @@ import {
 } from "@/lib/schema";
 
 const POSTS_PER_PAGE = 6;
+
+const pageHref = (page: number) =>
+  page > 1 ? `/blog?page=${page}` : "/blog";
 
 type BlogIndexMetaProps = {
   searchParams?: Promise<{
@@ -40,8 +43,10 @@ export async function generateMetadata({
       : 1;
 
   const meta: Metadata = {
-    title:
-      currentPage > 1 ? `Blog - Page ${currentPage} | Laxm` : "Blog - Laxm",
+    title: {
+      absolute:
+        currentPage > 1 ? `Blog - Page ${currentPage} | Laxm` : "Blog - Laxm",
+    },
     description:
       "Expert insights on digital transformation, AI/ML, healthcare technology, and operational excellence.",
     keywords: [
@@ -53,7 +58,9 @@ export async function generateMetadata({
       "patient experience",
     ],
     alternates: {
-      canonical: canonicalUrl("/blog"),
+      // Each paginated page is canonical to itself, per Google guidance.
+      canonical: canonicalUrl(pageHref(currentPage)),
+      types: { "application/rss+xml": canonicalUrl("/feed.xml") },
     },
     openGraph: {
       title:
@@ -133,21 +140,9 @@ export default async function BlogIndex({ searchParams }: BlogIndexProps) {
 
   return (
     <>
-      <Script
-        id="blog-listing-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
-      />
-      <Script
-        id="news-listing-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(newsJsonLd) }}
-      />
-      <Script
-        id="blog-breadcrumb-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={blogJsonLd} />
+      <JsonLd data={newsJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
       {prevPage !== null && (
         <link
           rel="prev"
@@ -300,9 +295,7 @@ export default async function BlogIndex({ searchParams }: BlogIndexProps) {
               >
                 <Link
                   href={
-                    currentPage > 1
-                      ? `/blog?page=${currentPage - 1}`
-                      : "/blog?page=1"
+                    pageHref(currentPage - 1)
                   }
                   aria-disabled={currentPage === 1}
                   className={`px-4 py-2 rounded-md border text-sm transition-colors ${
@@ -321,7 +314,7 @@ export default async function BlogIndex({ searchParams }: BlogIndexProps) {
                     return (
                       <Link
                         key={pageNumber}
-                        href={`/blog?page=${pageNumber}`}
+                        href={pageHref(pageNumber)}
                         aria-current={isActive ? "page" : undefined}
                         className={`min-w-10 px-3 py-2 text-center rounded-md border text-sm transition-colors ${
                           isActive
@@ -362,9 +355,9 @@ export default async function BlogIndex({ searchParams }: BlogIndexProps) {
                 <h2 className="text-3xl font-bold text-white">
                   Latest News &amp; Announcements
                 </h2>
-                <p className="text-sm text-gray-400">
-                  {featuredNews.length} featured updates
-                </p>
+                <Link href="/news" className="text-sm text-[var(--gold)]">
+                  All news →
+                </Link>
               </div>
               <div className="grid md:grid-cols-2 gap-6">
                 {featuredNews.map((item) => (

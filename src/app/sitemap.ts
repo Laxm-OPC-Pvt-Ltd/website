@@ -1,46 +1,36 @@
 import type { MetadataRoute } from "next";
-import { posts } from "@/data/posts";
+import {
+  latestNewsDate,
+  latestPostDate,
+  newsByDate,
+  newsModified,
+  postModified,
+  postsByDate,
+  PRIORITY_PATHS,
+  SECONDARY_PATHS,
+} from "@/lib/content";
+import { canonicalUrl } from "@/lib/metadata";
 
-const routes = [
-  "",
-  "/about",
-  "/ai-assistant",
-  "/contact",
-  "/services",
-  "/products",
-  "/blog",
-  "/faqs",
-  "/privacy-policy",
-  "/cookie-policy",
-  "/terms-of-service",
-  "/terms-and-conditions",
-  "/refund-policy",
-  "/llms.txt",
-  "/llms-full.txt",
-  "/.well-known/ai.txt",
-  "/ai/summary.json",
-  "/ai/faq.json",
-  "/ai/service.json",
-  "/sitemap-llm.xml",
-];
+// HTML pages only; machine-readable files are in sitemap-llm.xml.
+// lastModified is set only where we know the real edit date.
+const listingDates: Record<string, string> = {
+  "/blog": latestPostDate,
+  "/news": latestNewsDate,
+};
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://www.thelaxm.com";
-  const now = new Date();
-
-  const staticRoutes = routes.map((route) => ({
-    url: `${base}${route}`,
-    lastModified: now,
-    changeFrequency: route === "" ? ("daily" as const) : ("weekly" as const),
-    priority: route === "" ? 1 : route.startsWith("/ai/") || route.includes("llm") ? 0.8 : 0.7,
-  }));
-
-  const blogRoutes = posts.map((post) => ({
-    url: `${base}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
-  }));
-
-  return [...staticRoutes, ...blogRoutes];
+  return [
+    ...[...PRIORITY_PATHS, ...SECONDARY_PATHS].map((path) => ({
+      url: canonicalUrl(path),
+      ...(listingDates[path] ? { lastModified: listingDates[path] } : {}),
+    })),
+    ...postsByDate.map((post) => ({
+      url: canonicalUrl(`/blog/${post.slug}`),
+      lastModified: postModified(post),
+    })),
+    ...newsByDate.map((item) => ({
+      url: canonicalUrl(`/news/${item.id}`),
+      lastModified: newsModified(item),
+    })),
+  ];
 }

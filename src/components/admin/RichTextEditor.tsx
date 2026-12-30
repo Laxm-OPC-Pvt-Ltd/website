@@ -43,8 +43,11 @@ function ToolbarButton({
 export default function RichTextEditor({ value, onChange }: Props) {
   const editor = useEditor({
     immediatelyRender: false,
+    // Keeps the toolbar's active states in step with the cursor (off by default in v3).
+    shouldRerenderOnTransaction: true,
     extensions: [
-      StarterKit,
+      // v3 bundles these. Link is configured below; the others would change saved HTML.
+      StarterKit.configure({ link: false, underline: false, trailingNode: false }),
       Link.configure({ openOnClick: false }),
       Placeholder.configure({ placeholder: "Write your post content…" }),
     ],
@@ -64,7 +67,7 @@ export default function RichTextEditor({ value, onChange }: Props) {
     if (!editor) return;
     const current = editor.getHTML();
     if ((value || "") !== (current || ""))
-      editor.commands.setContent(value || "", false);
+      editor.commands.setContent(value || "", { emitUpdate: false });
   }, [editor, value]);
 
   if (!editor) return null;

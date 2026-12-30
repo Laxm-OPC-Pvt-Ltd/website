@@ -374,3 +374,33 @@ h1, h2, h3, h4, h5, h6 {
   background: transparent;
   padding: 0;
 }
+
+.richtext :where(table) {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.95rem;
+  color: #d1d5db;
+}
+
+.richtext :where(th, td) {
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  padding: 0.6rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.richtext :where(th) {
+  color: #ffffff;
+  background: rgba(30, 41, 59, 0.55);
+}
+
+.richtext :where(ul) {
+  list-style: disc;
+}
+
+.richtext :where(ol) {
+  list-style: decimal;
+}

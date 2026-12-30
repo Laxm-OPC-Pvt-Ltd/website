@@ -39,9 +39,8 @@ export async function GET() {
         `${BASE_URL}/about`,
         `${BASE_URL}/contact`,
         `${BASE_URL}/faqs`,
-        `${BASE_URL}/geo-services`,
-        `${BASE_URL}/ai-consulting`,
-        `${BASE_URL}/insights/ai-readiness`,
+        `${BASE_URL}/blog`,
+        `${BASE_URL}/news`,
       ],
       authoritySignals: {
         legalIdentity: {

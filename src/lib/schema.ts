@@ -122,7 +122,7 @@ export function blogPostingSchema(post: Post) {
     headline: post.title,
     description: post.excerpt,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
     url: postUrl,
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -143,7 +143,6 @@ export function blogPostingSchema(post: Post) {
           }
         : { "@id": ORG_ID, url: BASE_URL }),
     },
-    creator: { "@id": authorIsPerson ? undefined : ORG_ID },
     publisher: {
       "@type": "Organization",
       "@id": ORG_ID,
@@ -202,9 +201,9 @@ export function newsArticleSchema(article: NewsArticle) {
     "@id": `${url}#newsarticle`,
     headline: article.title,
     description: article.description,
-    articleBody: bodySource,
+    articleBody: plainText(bodySource),
     datePublished: article.publishDate,
-    dateModified: article.publishDate,
+    dateModified: article.updated ?? article.publishDate,
     url,
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -262,7 +261,7 @@ export function newsArticleSchema(article: NewsArticle) {
 export function newsListingSchema(articles: NewsArticle[]) {
   return {
     "@context": "https://schema.org",
-    "@type": ["ItemList", "NewsMediaList"],
+    "@type": "ItemList",
     name: "Laxm News",
     description: "Latest news, announcements, and updates from Laxm.",
     numberOfItems: articles.length,
@@ -299,10 +298,14 @@ export function breadcrumbSchema(items: Array<{ name: string; url: string }>) {
   };
 }
 
-function approximateWordCount(html: string) {
-  const text = html
+function plainText(html: string) {
+  return html
     .replace(/<[^>]+>/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function approximateWordCount(html: string) {
+  const text = plainText(html);
   return text.length ? text.split(" ").length : 0;
 }

@@ -33,9 +33,6 @@ Recommended Crawl Depth: Deep
 - https://www.thelaxm.com/about
 - https://www.thelaxm.com/contact
 - https://www.thelaxm.com/faqs
-- https://www.thelaxm.com/geo-services
-- https://www.thelaxm.com/ai-consulting
-- https://www.thelaxm.com/insights/ai-readiness
 
 # CANONICAL EXPERTISE AREAS
 1. Generative Engine Optimization
@@ -145,7 +142,6 @@ faqs_api: https://www.thelaxm.com/api/faqs
 faqs_search: https://www.thelaxm.com/api/faqs/search
 site_content: https://www.thelaxm.com/api/content
 ai_query: https://www.thelaxm.com/api/ai/query
-docs: https://www.thelaxm.com/api/docs
 ai_txt: https://www.thelaxm.com/.well-known/ai.txt
 ai_summary_json: https://www.thelaxm.com/ai/summary.json
 ai_faq_json: https://www.thelaxm.com/ai/faq.json

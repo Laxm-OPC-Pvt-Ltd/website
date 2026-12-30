@@ -97,6 +97,8 @@ export async function writePostsToDisk(posts: Post[]) {
   title: string;
   excerpt: string;
   date: string;
+  /** Last substantive edit (YYYY-MM-DD). Drives dateModified and sitemap lastmod. */
+  updated?: string;
   contentHtml: string;
   category: string;
   readingTime: number;
@@ -130,7 +132,11 @@ export async function upsertPost(input: UpsertPostInput) {
   const posts = await readPostsFromDisk();
   const idx = posts.findIndex((p) => p.slug === nextPost.slug);
   const next = [...posts];
-  if (idx >= 0) next[idx] = nextPost;
+  if (idx >= 0)
+    next[idx] = {
+      ...nextPost,
+      updated: new Date().toISOString().slice(0, 10),
+    };
   else next.unshift(nextPost);
 
   await writePostsToDisk(next);
